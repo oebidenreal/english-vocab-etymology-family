@@ -1,0 +1,222 @@
+# configs/language_groups.yaml
+groups:
+  germanic:
+    exact:
+      - English
+      - American English
+      - Old English
+      - Middle English
+      - Anglian Old English
+      - Northern Middle English
+      - Scots
+      - Early Scots
+      - Middle Scots
+      - Proto-Germanic
+      - Proto-West Germanic
+      - Old Norse
+      - Proto-Norse
+      - Old Frisian
+      - West Frisian
+      - North Frisian
+      - Saterland Frisian
+      - Old Saxon
+      - Old High German
+      - Middle High German
+      - Middle Low German
+      - Middle Dutch
+      - Old Dutch
+      - Dutch
+      - Dutch Low Saxon
+      - Low German
+      - German Low German
+      - Pennsylvania German
+      - Palatine German
+      - Rhine Franconian
+      - Volga German
+      - Swiss High German
+      - Austrian German
+      - Hunsrik
+      - Plautdietsch
+      - German
+      - Danish
+      - Old Danish
+      - Swedish
+      - Old Swedish
+      - Norwegian
+      - Norwegian Nynorsk
+      - Norwegian Bokmål
+      - Icelandic
+      - Faroese
+      - Elfdalian
+      - Norn
+      - Old Gutnish
+      - Yiddish
+      - Luxembourgish
+      - Vilamovian
+      - Cimbrian
+      - Bavarian
+      - Swabian
+      - Upper Saxon
+      - Limburgish
+      - Afrikaans
+      - Gothic
+      - Crimean Gothic
+      - Vandalic
+      - Lombardic
+      - Frankish
+      - Jersey Dutch
+      - Zealandic
+      - West Flemish
+    contains:
+      - Germanic
+      - Norse
+      - Frisian
+      - German
+      - Dutch
+      - Saxon
+      - Frankish
+      - Gothic
+
+  romance_greek:
+    exact:
+      - Latin
+      - Old Latin
+      - Classical Latin
+      - Vulgar Latin
+      - Late Latin
+      - Medieval Latin
+      - New Latin
+      - Renaissance Latin
+      - Ecclesiastical Latin
+      - French
+      - Old French
+      - Middle French
+      - Anglo-Norman
+      - Norman
+      - Jersey Norman
+      - Old Northern French
+      - Cajun French
+      - Acadian French
+      - Canadian French
+      - Switzerland French
+      - Louisiana Creole French
+      - Bourguignon
+      - Picard
+      - Walloon
+      - Franco-Provençal
+      - Provençal
+      - Old Provençal
+      - Mozarabic
+      - Italian
+      - Old Italian
+      - Neapolitan
+      - Sicilian
+      - Venetian
+      - Lombard
+      - Piedmontese
+      - Ligurian
+      - Corsican
+      - Romagnol
+      - Tarantino
+      - Friulian
+      - Ladin
+      - Romansch
+      - Dalmatian
+      - Istriot
+      - Istro-Romanian
+      - Megleno-Romanian
+      - Aromanian
+      - Romanian
+      - Spanish
+      - Old Spanish
+      - Mexican Spanish
+      - Rioplatense Spanish
+      - Puerto Rican Spanish
+      - United States Spanish
+      - Extremaduran
+      - Aragonese
+      - Asturian
+      - Leonese
+      - Catalan
+      - Old Catalan
+      - Valencian
+      - Balearic
+      - Portuguese
+      - Old Portuguese
+      - Brazilian Portuguese
+      - Galician
+      - Mirandese
+      - Sardinian
+      - Occitan
+      - Old Occitan
+      - Greek
+      - Ancient Greek
+      - Koine Greek
+      - Byzantine Greek
+      - Attic Greek
+      - Doric Greek
+      - Ionic Greek
+      - Mycenaean Greek
+      - Epic Greek
+      - Proto-Hellenic
+      - Medieval Greek
+      - Modern Greek
+    contains:
+      - Latin
+      - French
+      - Greek
+      - Italian
+      - Spanish
+      - Portuguese
+      - Catalan
+      - Occitan
+      - Romanian
+      - Norman
+      - Romance
+      - Gallo-Romance
+      - Ibero-Romance
+      - Italo-Romance
+      - Rhaeto-Romance
+
+  pie:
+    exact:
+      - Proto-Indo-European
+      - Proto-Indo-Iranian
+      - Proto-Indo-Aryan
+      - Proto-Italic
+      - Proto-Celtic
+      - Proto-Brythonic
+      - Proto-Balto-Slavic
+      - Proto-Slavic
+      - Proto-Baltic
+      - Proto-Hellenic
+      - Proto-Germanic
+      - Proto-West Germanic
+      - Proto-Norse
+      - Proto-Iranian
+      - Proto-Armenian
+
+  unknown:
+    exact:
+      - Undetermined
+      - Translingual
+      - aa
+      - en
+      - zls
+      - gmq
+      - gem
+      - roa
+      - sla
+      - bnt
+      - tup
+      - dra
+      - okz
+      - cel
+      - tok
+      - dmn
+      - "ca,fr,it"
+      - "ru,uk"
+      - "da,no"
+      - recipe
+      - Dx
+      - Hx

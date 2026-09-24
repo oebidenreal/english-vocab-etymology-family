@@ -1,0 +1,79 @@
+# configs/semantic_categories.yaml
+categories:
+  物理动作:
+    roots:
+      - mittere
+      - serere
+      - ferre
+      - ducere
+      - ponere
+      - tenere
+      - vertere
+      - trahere
+      - premere
+      - frangere
+  程度与性状:
+    roots:
+      - aestimare
+      - terminus
+      - magnus
+      - parvus
+      - bonus
+      - malus
+      - fortis
+      - longus
+      - brevis
+  时空与数量:
+    roots:
+      - tempus
+      - annus
+      - numerus
+      - multus
+      - omnis
+      - unus
+      - medius
+  客观限定:
+    roots:
+      - ius
+      - lex
+      - norma
+      - modus
+      - ordo
+      - finis
+  生命活动:
+    roots:
+      - alere
+      - vivere
+      - mori
+      - nasci
+      - crescere
+      - nutriri
+  社会关系:
+    roots:
+      - debere
+      - dare
+      - accipere
+      - servire
+      - dominari
+      - regere
+  人的智慧性:
+    roots:
+      - credere
+      - scire
+      - cognoscere
+      - putare
+      - sentire
+      - videre
+      - audire
+      - dicere
+      - loqui
+  环境与物质:
+    roots:
+      - focus
+      - aqua
+      - terra
+      - ignis
+      - aer
+      - lapis
+      - lignum
+      - ferrum

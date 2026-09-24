@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+
+# 原始数据（不上传）
+data/raw/*
+!data/raw/README.md
+
+# 中间结果（不上传）
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# 输出（只保留 Demo 和占位）
+outputs/*
+!outputs/.gitkeep
+!outputs/Demo_generated.xlsx
+
+# Excel 临时文件
+~$*.xlsx
+.~lock.*
+
+# 系统文件
+.DS_Store
+Thumbs.db

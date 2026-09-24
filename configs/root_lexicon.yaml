@@ -1,0 +1,94 @@
+# configs/root_lexicon.yaml
+roots:
+  mittere:
+    forms: ["mit", "miss"]
+    meaning: "发送"
+    variants:
+      - form: "mit"
+        meaning: "正在被发送"
+      - form: "miss"
+        meaning: "被发送的结果"
+  serere:
+    forms: ["ser", "sert"]
+    meaning: "串联"
+    variants:
+      - form: "ser"
+        meaning: "正在串联"
+      - form: "sert"
+        meaning: "已经串联"
+  alere:
+    forms: ["al", "ol", "ul"]
+    meaning: "生长/养育"
+    variants:
+      - form: "al"
+        meaning: "生长"
+      - form: "ol"
+        meaning: "正在长大"
+      - form: "ul"
+        meaning: "已长大"
+  debere:
+    forms: ["deb", "due", "duly", "duty"]
+    meaning: "欠"
+    variants:
+      - form: "deb"
+        meaning: "已被欠的"
+  credere:
+    forms: ["cred"]
+    meaning: "信任"
+  focus:
+    forms: ["foc", "fuel"]
+    meaning: "火炉"
+  aestimare:
+    forms: ["estim", "aim", "esteem"]
+    meaning: "定下价值"
+    variants:
+      - form: "estim"
+        meaning: "定下价值"
+      - form: "aim"
+        meaning: "定下价值（法语）"
+  terminus:
+    forms: ["term", "termin"]
+    meaning: "规则的强制边界"
+
+prefixes:
+  com: "共同"
+  con: "共同"
+  pro: "向前"
+  pre: "在前"
+  de: "向下/离开"
+  dis: "分开"
+  di: "分开"
+  ex: "向外"
+  e: "向外"
+  ad: "朝向"
+  a: "朝向"
+  in: "进入/内部"
+  im: "进入/内部"
+  inter: "在……之间"
+  per: "通过"
+  sub: "在下"
+  ob: "相反/朝向"
+  trans: "穿过"
+  ab: "离开"
+  en: "使"
+
+suffixes:
+  age: "集合/结果"
+  ee: "被……人"
+  eer: "从事……的人"
+  ish: "动词后缀"
+  escent: "正在……的"
+  hood: "时期"
+  ite: "拉丁语族动作完成"
+  ion: "动作/结果"
+  tion: "动作/结果"
+  sion: "动作/结果"
+  ment: "结果/状态"
+  ive: "有……倾向的"
+  ous: "充满……的"
+  able: "可被……的"
+  ible: "可被……的"
+  al: "……的"
+  ic: "……的"
+  ity: "性质/状态"
+  ly: "以……方式"
