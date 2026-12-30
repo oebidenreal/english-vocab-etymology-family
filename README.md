@@ -1,5 +1,7 @@
 # english-vocab-etymology-family
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
+
 基于 etymology-db 与 BNC/COCA 词族标准，对 NAWL、AWL、NGSL、Oxford 5000 进行词源分类、词族合并与词根语义聚类的可复现数据流水线。
 
 ## 项目目标
@@ -80,3 +82,9 @@ python scripts/07_apply_merge.py
 python scripts/08_semantic_cluster.py
 python scripts/09_export_demo.py
 ```
+
+## 授权协议
+
+本仓库原创代码、词源配置文件与文档均采用 **MIT + No Capture License (`MITNC-1.1`)**（SPDX 标识：`LicenseRef-MITNC-1.1`），详见 [LICENSE](LICENSE)。
+
+第三方原始数据集的授权与使用边界详见 [DATA_LICENSE.md](DATA_LICENSE.md)。
