@@ -1,92 +1,50 @@
 # 方法论
 
-本文档描述英语词汇词源分类与词族合并的完整流程。
+本文档概述本项目中多源英语词汇的词源归类、词族归并及语义聚类管线架构。
 
-## 一、英语单词词源分类标准
+## 一、数据源与学术依据
 
-### 数据来源
+### 1. 词源关系底库
 
-- 文件名：`etymology.csv`
-- 来源：https://github.com/droher/etymology-db
-- 授权：Apache License 2.0
-- 规模：约 350 万条多语言词源关系
+- **来源**：[`droher/etymology-db`](https://github.com/droher/etymology-db)（原始规模约 350 万条多语言词源关系）
+- **授权**：Apache License 2.0
+- **用途**：经语言范围过滤与核心字段裁剪后，构建标准化英语词源参照底表，支撑后续词汇来源归类。
 
-### 保留列
+### 2. 词族归类基准
 
-从原始文件中筛选 `lang == english`，保留以下 7 列：
+- **来源**：[BNC/COCA word-family lists](https://www.eapfoundation.com/vocab/general/bnccoca/)
+- **定义**：遵循 Bauer & Nation 6 级词族分类体系，覆盖 BNC/COCA 高频前 25,000 个词族。
+- **用途**：经格式噪声清洗与结构化规整后，作为自动化词族收敛的参照基准。
+- **学术参考**：Nation, I.S.P. (2016) *Making and Using Word Lists for Language Learning and Testing*. Amsterdam: John Benjamins.
 
-| 列 | 作用 |
-|---|---|
-| term_id | 英语词条 ID，用于聚合同一个词 |
-| lang | 语言，只保留 english |
-| term | 英语词形 |
-| reltype | 词源关系类型（borrowed / inherited / derived 等） |
-| related_term_id | 相关词 ID |
-| related_lang | 相关词语言，用于判断来源大类 |
-| related_term | 相关词词形，例如拉丁语 mittere |
+### 3. 目标词汇来源
 
-输出：`etymology_standard_1.xlsx`（约 918980 行）。
-
-## 二、词族归类标准
-
-### 数据来源
-
-- 文件名：`BNC_COCA_lists.xlsx`
-- 来源：https://www.eapfoundation.com/vocab/general/bnccoca/
-- 定义：BNC/COCA 词族表，含 Bauer & Nation 词族分类 6 个等级，覆盖 COCA/BNC 前 25000 个词族
-
-### 处理
-
-- 删除所有频率数字和括号
-- 输出：`BNC_COCA_lists_standard_1.xlsx`
-
-参考：Nation, I.S.P. (2016) *Making and Using Word Lists for Language Learning and Testing*. Amsterdam: John Benjamins.
-
-## 三、数据准备
-
-四个词表：
-
-| 数据 | 来源 |
+| 数据集 | 官方来源 |
 |---|---|
 | NAWL | https://www.eapfoundation.com/vocab/academic/nawl/ |
 | AWL | https://www.eapfoundation.com/vocab/academic/awllists/ |
 | NGSL | https://www.newgeneralservicelist.com/new-general-service-list |
 | Oxford 5000 | https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-3000-5000/The_Oxford_5000.pdf |
 
-## 四、自动化处理
+## 二、自动化清洗与预处理流水线
 
-1. 合并四个数据集并去重 → `Overall.xlsx`
-2. 英式转美式、去屈折变化、保留派生变化 → `Overall_1.xlsx`（6033 词形）
-3. 以 `etymology_standard_1.xlsx` 为基准，按传入英语时的源语言分类：
-   - 日耳曼系词、非罗曼希腊词 → `Group1.xlsx`（约 2049 词）
-   - 罗曼希腊词汇 → `Group2.xlsx`（约 3984 词）
-4. 以 `BNC_COCA_lists_standard_1.xlsx` 为基准进行词族合并：
-   - `Group1_family.xlsx`（约 1028 词族）
-   - `Group2_family.xlsx`（约 1876 词族）
+1. **多源整合与去重**：汇总上述四套核心词汇表，执行统一口径的标准化合并与去重。
+2. **拼写与词形归一化**：统一英美拼写变体，剥离屈折变化并保留派生变化，兼顾词源关系的可追溯性与词族聚类精度。
+3. **语源谱系分组**：基于标准化词源参照底表，按词汇进入英语时的直接源语言大类划分出两套核心子集——日耳曼系及非罗曼/希腊源词组，以及罗曼/希腊源词组。
+4. **词族基线归并**：对接 BNC/COCA 词族参照基准，分别完成两组词表的初始词族收敛。
 
-### 分类关键
+## 三、词源判定核心设计原则
 
-- 按 `term_id` 聚合，不能逐行分类
-- 用 `reltype` 优先级判断进入英语时的直接来源：borrowed > inherited > derived > compound > cognate
-- 将 `related_lang` 的 1000 多种语言映射到少数大类，见 `configs/language_groups.yaml`
+- **实体级聚合建模**：以词条唯一标识为单元聚合全部关联关系，在实体维度执行全局判定，避免逐行局部处理引发的同一词条归属冲突。
+- **层级化关系仲裁**：针对同一词条存在多重词源关系的复杂情形，引入预设的词源关系类型优先级规则，裁定词汇进入英语体系时的直接来源（具体关系权重与判定顺序保留在私有配置层）。
+- **语言谱系降维映射**：将底库中千余种细粒度历史与派生语言标识归一化映射至少量高阶语源大类（具体映射词典未随公开版本分发）。
 
-## 五、Group2_family 词族二次合并
+## 四、人机协同（Human-in-the-Loop）二次复核
 
-- 原有合并规则过于严谨，部分词根相同、前后缀不同的词未归入同一词族
-- 自动多次尝试未果，采用人工二次复核
-- 人工判断结果记录在 `outputs/merge_candidates_group2.xlsx` 的 `decision` 列
+在罗曼/希腊源词组的词族合并阶段，纯自动化规则面临显著的精度—召回权衡：部分同源词根因前后缀派生跨度较大，难以被保守的自动化规则完整捕获；而多轮放宽规则又容易引入误合并噪声。
 
-## 六、词根语义聚类
+因此，管线引入**程序化候选召回 + 人工语言学复核**的闭环机制：由脚本筛出高疑难合并候选集，再通过人工逐条判定并持久化裁定状态，以确保最终词族边界的可靠性。人工复核明细与裁定底稿仅保留在私有环境中。
 
-- `Group2_family.xlsx` 共有 821 个拉丁/法语/希腊词根
-- 依据认知顺序与词根语义，将词根分为 8 类：
-  - 物理动作
-  - 程度与性状
-  - 时空与数量
-  - 客观限定
-  - 生命活动
-  - 社会关系
-  - 人的智慧性
-  - 环境与物质
-- 词根与语义的映射见 `configs/root_lexicon.yaml` 和 `configs/semantic_categories.yaml`
-- 最终输出 Demo
+## 五、词根语义聚类框架
+
+围绕罗曼/希腊源词族提取出的核心词根集合，依据认知演化顺序与词根深层语义关联，本项目构建了包含 **8 个顶层语义大类**的层级化分类体系，以支持语义导航与学习路径编排。具体大类命名体系、词根—语义映射词典及规则配置属于项目核心设计资产，仅在私有仓库中维护。
