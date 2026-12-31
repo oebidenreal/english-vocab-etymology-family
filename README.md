@@ -13,7 +13,7 @@
 
 ## 方法流程
 
-1. 从 `etymology.csv` 筛选 `lang == english`，保留 7 列 → `etymology_standard_1.xlsx`
+1. 从 `etymology.csv` 保留 7 列 → `etymology_standard_1.xlsx`
 2. 清理 `BNC_COCA_lists.xlsx` 中的频率数字和括号 → `BNC_COCA_lists_standard_1.xlsx`
 3. 合并 NAWL / AWL / NGSL / Oxford 5000 并去重 → `Overall.xlsx`
 4. 英式转美式、去屈折变化 → `Overall_1.xlsx`
